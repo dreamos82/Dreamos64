@@ -70,6 +70,8 @@ typedef struct {
 extern unsigned char _device_descriptor;
 
 void _device_add_driver(device_t device);
+void add_driver(driver_header_t *driver_header); // either this or the one above can be removed
 void init_known_drivers();
 driver_header_t* get_device(unsigned char _device_item);
+driver_header_t* get_first_driver();
 #endif
