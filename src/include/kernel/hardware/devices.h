@@ -1,9 +1,12 @@
 #ifndef _DEVICES_H
 #define _DEVICES_H
 
+#include <list.h>
 #include <stdint.h>
 #include <unistd.h>
 #include <vmm.h>
+
+#define DEVICE_NAME_MAX_LEN 32
 
 typedef struct {
     enum {
@@ -14,9 +17,19 @@ typedef struct {
     void *pointer;
 } file_descriptor_t;
 
-struct driver{
-    struct driver *next;
+typedef enum {
+    DEVICE_T
+} device_type_t;
+
+typedef struct list_item_t driver_item_t;
+
+struct driver_header {    
+    driver_item_t drivers; //the first item of a struct is guaranteed to have the same address of the struct itself.
+    device_type_t device_type; // TODO: not sure about the type for now let's use a ushort
+    char device_name[DEVICE_NAME_MAX_LEN];
 };
+
+typedef struct driver_header driver_header_t;
 
 typedef struct userspace_buffer_t {
     // We need to pass the VMM info in order to be able to get the physical address and then the hhdm mapping of the buffer
@@ -40,15 +53,16 @@ typedef struct pending_operation_t {
     struct pending_operation_t *next; /**< Pointer to next operation */
 } pending_operation_t;
 
-typedef struct driver driver_item_t;
+//typedef struct driver_item_t driver_item_t;
 //typedef unsigned char _device_descriptor;
 
 typedef struct {
-    driver_item_t drivers;
+    driver_header_t header;
+    //driver_item_t drivers;
     unsigned char device_id;
     void (*init)(/* init args */);
     void (*shutdown)();
-    void (*read)(uint8_t *dst, uint8_t len);
+    void (*read)(void *dst, uint8_t len); // Pointer is void* so various driver will know how to cast it. 
     void (*write)();
     void (*ioctl)();
 } device_t;
@@ -56,6 +70,8 @@ typedef struct {
 extern unsigned char _device_descriptor;
 
 void _device_add_driver(device_t device);
+void add_driver(driver_header_t *driver_header); // either this or the one above can be removed
 void init_known_drivers();
-
+driver_header_t* get_device(unsigned char _device_item);
+driver_header_t* get_first_driver();
 #endif

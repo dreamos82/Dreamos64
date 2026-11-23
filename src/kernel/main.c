@@ -298,7 +298,7 @@ void kernel_start(unsigned long addr, unsigned long magic){
     #if USE_FRAMEBUFFER == 1
     _fb_printStrAndNumber("Epoch time: ", unix_timestamp, 0xf5c4f1, 0x000000);
     #endif
-    _ps2_keyboard_driver_init();
+    init_known_drivers();
     void *test_alloc_vm = vmm_alloc(0x1000, VMM_FLAGS_PRESENT | VMM_FLAGS_WRITE_ENABLE, NULL);
     vmm_free(test_alloc_vm, false, NULL);
     init_scheduler();
@@ -328,5 +328,7 @@ void kernel_start(unsigned long addr, unsigned long magic){
     struct multiboot_tag_basic_meminfo *virt_phys_addr = (struct multiboot_tag_basic_meminfo *) hhdm_get_variable( (size_t) multiboot_basic_meminfo );
     pretty_log(Info, "Init end!! Starting infinite loop");
     init_log(LOG_OUTPUT_SERIAL, Info, false);
+    driver_header_t *item = get_device('c');
+    pretty_logf(Info, "This is the item i got: %s", item->device_name);
     while(1);
 }

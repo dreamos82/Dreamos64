@@ -41,6 +41,7 @@ TESTFLAGS := -std=gnu99 \
         -I src/include/kernel/mem \
         -I src/include/fs \
         -I src/include/drivers/fs \
+        -I src/include/drivers/ps2 \
         -I src/include/kernel \
         -I src/include/kernel/graphics \
         -I src/include/kernel/hardware \
