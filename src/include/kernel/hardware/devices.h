@@ -21,7 +21,7 @@ typedef enum {
     DEVICE_T
 } device_type_t;
 
-typedef struct list_item_t driver_item_t;
+typedef list_item_t driver_item_t;
 
 struct driver_header {    
     driver_item_t drivers; //the first item of a struct is guaranteed to have the same address of the struct itself.

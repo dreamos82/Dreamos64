@@ -15,7 +15,7 @@ void init_known_drivers() {
 
 void add_driver(driver_header_t *driver_header) {
     driver_header->drivers.next = _kernel_registered_drivers;
-    _kernel_registered_drivers = driver_header;
+    _kernel_registered_drivers = &(driver_header->drivers);
 }
 
 driver_header_t* get_first_driver() {
