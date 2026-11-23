@@ -19,7 +19,8 @@ void add_driver(driver_header_t *driver_header) {
 }
 
 driver_header_t* get_first_driver() {
-    return _kernel_registered_drivers;
+    //This function probably will be removed in the future.
+    return (driver_header_t*) _kernel_registered_drivers;
 }
 
 driver_header_t* get_device(unsigned char _device_item) {
