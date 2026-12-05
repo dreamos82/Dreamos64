@@ -136,13 +136,23 @@ This means that the fonts folder is missing (you need either a psf v2 or v1 font
 
 * Version below gnu ld 2.40 could not provide a correct elf for the `example_syscall` program. Meaning that if the compiler selected is `gcc`, the output elf will be corrupted, and the program will not run correctly. To avoid make sure to use a version of binutils more recent than 2.40.
 
-### And now show time! :)
+## Contributing 
+
+This is mostly a solo project, done for learning purpose, and mostly unknown, it will probably never reach an usable state, so keep it in mind if you plan to contribute. 
+
+If you still think this project is worth some of your free time, first of all thank you, then best way to contribute is look at the issue list, and pick one of the issues, or in case you plan to introduce a new feature, is best to keep in touch with me (i'm on discord and you should be able to find my nick pretty easily). 
+
+There is only one important restriction: don't contribute wiht LLM assisted code. The purpose of this project is learning about osdev, so if you are using a slop generator to contribute here, you are in the wrong place, and probably are not willing to learn. 
+
+My opinion against Slop Generators is pretty strong, so don't open PR that are generated with support of any LLM, it will be rejceted without even looking at it (and also a ban from the project free of charge). 
+
+## And now show time! :)
 
 <img width="1279" height="804" alt="image" src="https://github.com/user-attachments/assets/ff361aa1-3d7e-4405-9b6d-06b199e1855d" />
 
 I also publish every now and then short videos showing the new features of dreamos on my [Makertube (Peertube)](https://makertube.net/w/p/22yx7dfuVz9P7RJNBVm3Pz) and [Youtube](https://www.youtube.com/playlist?list=PLrxH24EdHrzFq5HTjJ-5OBgLoyQ78A09V) channels.
 
-### Acknowledgements
+## Acknowledgements
 
 Well so far a big thank you goes to [DeanoBurrito](https://github.com/DeanoBurrito) that implemented several stuff for Dreamos64 (x2apic, fixed some bugs, logging, and more to come...) not to mention his precious help explaining things and reviewing my crappy code :)
 And his operating system is worth a mention too: [NorthPort](https://github.com/DeanoBurrito/northport)
