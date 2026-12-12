@@ -151,3 +151,8 @@ char *get_thread_status(thread_t *thread) {
     }
 }
 
+/******* CONDITION VARIABLE SECTION *******/
+
+void thread_condition_variable_init(thread_cond_t* cond_var) {
+    return;
+}
