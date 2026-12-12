@@ -2,6 +2,7 @@
 #define _THREAD_H_
 
 #include <cpu.h>
+#include <spinlock.h>
 #include <stdint.h>
 #include <stddef.h>
 
@@ -40,6 +41,16 @@ struct thread_t {
     int exit_code; // This will be used by parent tasks in case they want to retrieve the exit code
 };
 
+/**
+ * \brief Struct for thread condition variables
+ */
+struct thread_condition_var {
+    spinlock_t lock;
+    thread_t *waiting_threads;
+    bool *satisfied;
+};
+
+typedef struct thread_condition_var thread_cond_t;
 
 extern size_t next_thread_id;
 
@@ -49,6 +60,9 @@ void thread_execution_wrapper( void (*)(void *), void*);
 void thread_suicide_trap();
 void thread_sleep(size_t millis);
 void thread_wakeup(thread_t* thread);
+
+void thread_condition_variable_init(thread_cond_t* cond_var);
+
 char *get_thread_status(thread_t *thread);
 void idle(void *c);
 // Functions below are for tests purposes
