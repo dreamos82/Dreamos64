@@ -1,11 +1,12 @@
-#include <thread.h>
-#include <scheduler.h>
-#include <stdio.h>
 #include <framebuffer.h>
-#include <string.h>
+#include <kernel.h>
 #include <kheap.h>
 #include <logging.h>
-#include <kernel.h>
+#include <scheduler.h>
+#include <spinlock.h>
+#include <stdio.h>
+#include <string.h>
+#include <thread.h>
 #include <userspace.h>
 #include <vmm.h>
 #include <vmm_mapping.h>
@@ -153,6 +154,42 @@ char *get_thread_status(thread_t *thread) {
 
 /******* CONDITION VARIABLE SECTION *******/
 
-void thread_condition_variable_init(thread_cond_t* cond_var) {
-    return;
+int thread_condition_variable_init(thread_cond_t* cond_var) {
+    cond_var->waiting_threads = NULL;
+    *(cond_var->satisfied) = false;
+    cond_var->lock = spinlock_init();
+    return 0;
+}
+
+int thread_condition_variable_wait(thread_cond_t* cond_var) {
+    //acquire lock cond_var->lock
+    spinlock_acquire(cond_var->lock);
+    //add thread to lock queue
+    // I need to:
+    // 1. remove the current thread from the thread_queue,
+    // 2. move it into the cond_var queue
+    //release lock cond_var->lock
+    spinlock_release(cond_var->lock);
+    current_executing_thread->status=WAIT;
+    while(true){
+        scheduler_yield();
+        bool satisfied;
+        spinlock_acquire(cond_var->lock);
+        satisfied = *(cond_var->satisfied);
+        spinlock_release(cond_var->lock);
+        if(satisfied){
+            break;
+        }
+    }
+    return 0;
+}
+
+int thread_condition_variable_signal(thread_cond_t* cond_var) {
+    thread_condition_variable_broadcast(cond_var); // For now I implement only the broadcast function, signal will come in the future
+    //TODO: implement signal
+    return 0;
+}
+
+int thread_condition_variable_broadcast(thread_cond_t* cond_var) {
+    return 0;
 }

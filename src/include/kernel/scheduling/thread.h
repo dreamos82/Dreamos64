@@ -25,6 +25,9 @@ typedef struct thread_t thread_t;
 
 #include <task.h>
 
+/**
+ * \brief Struct that contains the thread information
+ */
 struct thread_t {
     uint16_t tid;
     char thread_name[THREAD_NAME_MAX_LEN];
@@ -45,7 +48,7 @@ struct thread_t {
  * \brief Struct for thread condition variables
  */
 struct thread_condition_var {
-    spinlock_t lock;
+    spinlock_t *lock;
     thread_t *waiting_threads;
     bool *satisfied;
 };
@@ -54,14 +57,19 @@ typedef struct thread_condition_var thread_cond_t;
 
 extern size_t next_thread_id;
 
-
 thread_t* create_thread(char* thread_name, void (*_entry_point)(void *) , void* arg, struct task_t* parent_task, bool is_supervisor, bool is_elf);
 void thread_execution_wrapper( void (*)(void *), void*);
 void thread_suicide_trap();
 void thread_sleep(size_t millis);
 void thread_wakeup(thread_t* thread);
 
-void thread_condition_variable_init(thread_cond_t* cond_var);
+/******* CONDITION VARIABLE SECTION *******/
+int thread_condition_variable_init(thread_cond_t* cond_var);
+int thread_condition_variable_wait(thread_cond_t* cond_var);
+int thread_condition_variable_signal(thred_cond_t* cond_var);
+int thread_condition_variable_broadcast(thred_cond_t* cond_var);
+int thread_condition_variable_destroy(thread_cond_t* cond_var);
+/******************************************/
 
 char *get_thread_status(thread_t *thread);
 void idle(void *c);
