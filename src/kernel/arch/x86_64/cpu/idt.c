@@ -64,10 +64,10 @@ cpu_status_t* interrupts_handler(cpu_status_t *status){
             asm("hlt");
             break;
         case APIC_TIMER_INTERRUPT:
+            write_apic_register(APIC_EOI_REGISTER_OFFSET, 0x0l);
             timer_handler();
             status = schedule(status);
             kernel_settings.kernel_uptime++;
-            write_apic_register(APIC_EOI_REGISTER_OFFSET, 0x0l);
             break;
         case APIC_SPURIOUS_INTERRUPT:
             pretty_log(Verbose, "Spurious interrupt received");
