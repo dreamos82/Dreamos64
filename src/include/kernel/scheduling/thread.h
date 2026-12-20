@@ -66,8 +66,8 @@ void thread_wakeup(thread_t* thread);
 /******* CONDITION VARIABLE SECTION *******/
 int thread_condition_variable_init(thread_cond_t* cond_var);
 int thread_condition_variable_wait(thread_cond_t* cond_var);
-int thread_condition_variable_signal(thred_cond_t* cond_var);
-int thread_condition_variable_broadcast(thred_cond_t* cond_var);
+int thread_condition_variable_signal(thread_cond_t* cond_var);
+int thread_condition_variable_broadcast(thread_cond_t* cond_var);
 int thread_condition_variable_destroy(thread_cond_t* cond_var);
 /******************************************/
 
