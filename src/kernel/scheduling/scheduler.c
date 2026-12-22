@@ -15,6 +15,7 @@ size_t next_task_id;
 
 thread_t* thread_list;
 thread_t* current_executing_thread;
+thread_t* previous_thread;
 thread_t* idle_thread;
 task_t* root_task;
 
@@ -61,6 +62,7 @@ cpu_status_t* schedule(cpu_status_t* cur_status) {
     }    
 
     prev_executing_thread = current_executing_thread;
+    previous_thread = current_executing_thread;
     prev_thread_tid = prev_executing_thread->tid;
     current_thread = scheduler_get_next_thread();    
     while (current_thread->tid != prev_thread_tid) {
