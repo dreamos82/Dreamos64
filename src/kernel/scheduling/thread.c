@@ -168,10 +168,11 @@ int thread_condition_variable_wait(thread_cond_t* cond_var) {
     // I need to:
     // 1. remove the current thread from the thread_queue,
     // 2. move it into the cond_var queue -> Is there a way to not need to remove it from the scheduler queue.
+    thread_swap_queue(cond_var->waiting);
     //release lock cond_var->lock
+    spinlock_release(cond_var->lock);
     // i also need to add a new thread status BLOCKING, and update the scheduler to handle this case.
     // scheduler_yield should be fixed too
-    spinlock_release(cond_var->lock);
     current_executing_thread->status=BLOCKING;
     while(true){
         scheduler_yield();
@@ -187,8 +188,13 @@ int thread_condition_variable_wait(thread_cond_t* cond_var) {
 }
 
 int thread_condition_variable_signal(thread_cond_t* cond_var) {
-    thread_condition_variable_broadcast(cond_var); // For now I implement only the broadcast function, signal will come in the future
-    //TODO: implement signal
+    spinlock_acquire(cond_var->lock);
+    thread_t *cur_thread = cond_var->waiting;
+    cur_thread->status = READY;
+    cond_var->satisfied = true;
+    scheduler_add_thread(cur_thread);
+    cond_var->waiting = cur_thread->next;
+    spinlock_release(cond_var->lock);
     return 0;
 }
 
@@ -199,9 +205,11 @@ int thread_condition_variable_broadcast(thread_cond_t* cond_var) {
 void thread_swap_queue(thread_t *new_queue){
 // I don't need to pass a thread here, because is the  current executing thread.'
     if (new_queue == NULL){
+        current_executing_thread->next = new_queue;
         new_queue = current_executing_thread;
-        return;
+    } else {
+        previous_thread->next = current_executing_thread->next;
+        current_executing_thread->next = new_queue;
     }
-    previous_thread->next = current_executing_thread->next;
-    current_executing_thread->next = new_queue;
+    thread_list_size--;
 }
