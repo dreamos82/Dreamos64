@@ -70,6 +70,7 @@ int thread_condition_variable_wait(thread_cond_t* cond_var);
 int thread_condition_variable_signal(thread_cond_t* cond_var);
 int thread_condition_variable_broadcast(thread_cond_t* cond_var);
 int thread_condition_variable_destroy(thread_cond_t* cond_var);
+void thread_swap_queue(thread_t *new_queue);
 /******************************************/
 
 char *get_thread_status(thread_t *thread);

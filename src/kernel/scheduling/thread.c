@@ -168,7 +168,7 @@ int thread_condition_variable_wait(thread_cond_t* cond_var) {
     // I need to:
     // 1. remove the current thread from the thread_queue,
     // 2. move it into the cond_var queue -> Is there a way to not need to remove it from the scheduler queue.
-    thread_swap_queue(cond_var->waiting);
+    thread_swap_queue(cond_var->waiting_threads);
     //release lock cond_var->lock
     spinlock_release(cond_var->lock);
     // i also need to add a new thread status BLOCKING, and update the scheduler to handle this case.
@@ -189,11 +189,11 @@ int thread_condition_variable_wait(thread_cond_t* cond_var) {
 
 int thread_condition_variable_signal(thread_cond_t* cond_var) {
     spinlock_acquire(cond_var->lock);
-    thread_t *cur_thread = cond_var->waiting;
+    thread_t *cur_thread = cond_var->waiting_threads;
     cur_thread->status = READY;
-    cond_var->satisfied = true;
+    *(cond_var->satisfied) = true;
     scheduler_add_thread(cur_thread);
-    cond_var->waiting = cur_thread->next;
+    cond_var->waiting_threads = cur_thread->next;
     spinlock_release(cond_var->lock);
     return 0;
 }
