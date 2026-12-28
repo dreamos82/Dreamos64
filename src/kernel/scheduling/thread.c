@@ -181,7 +181,7 @@ int thread_condition_variable_wait(thread_cond_t* cond_var) {
         spinlock_acquire(cond_var->lock);
         satisfied = *(cond_var->satisfied);
         spinlock_release(cond_var->lock);
-        if(status){
+        if(satisfied){
             break;
         }
     }
