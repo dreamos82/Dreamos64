@@ -177,9 +177,9 @@ int thread_condition_variable_wait(thread_cond_t* cond_var) {
     current_executing_thread->status=BLOCKING;
     while(true){
         scheduler_yield();
-        bool status;
+        bool satisfied;
         spinlock_acquire(cond_var->lock);
-        status = *(cond_var->status);
+        satisfied = *(cond_var->satisfied);
         spinlock_release(cond_var->lock);
         if(status){
             break;
