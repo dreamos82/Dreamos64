@@ -52,6 +52,7 @@ struct thread_condition_var {
     spinlock_t *lock;
     thread_t *waiting_threads;
     bool *satisfied;
+    bool *status
 };
 
 typedef struct thread_condition_var thread_cond_t;

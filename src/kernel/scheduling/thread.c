@@ -157,6 +157,7 @@ char *get_thread_status(thread_t *thread) {
 int thread_condition_variable_init(thread_cond_t* cond_var) {
     cond_var->waiting_threads = NULL;
     *(cond_var->satisfied) = false;
+    *(cond_var->status) = false;
     cond_var->lock = spinlock_init();
     return 0;
 }
@@ -176,11 +177,11 @@ int thread_condition_variable_wait(thread_cond_t* cond_var) {
     current_executing_thread->status=BLOCKING;
     while(true){
         scheduler_yield();
-        bool satisfied;
+        bool status;
         spinlock_acquire(cond_var->lock);
-        satisfied = *(cond_var->satisfied);
+        status = *(cond_var->status);
         spinlock_release(cond_var->lock);
-        if(satisfied){
+        if(status){
             break;
         }
     }
@@ -191,7 +192,7 @@ int thread_condition_variable_signal(thread_cond_t* cond_var) {
     spinlock_acquire(cond_var->lock);
     thread_t *cur_thread = cond_var->waiting_threads;
     cur_thread->status = READY;
-    *(cond_var->satisfied) = true;
+    *(cond_var->status) = true;
     scheduler_add_thread(cur_thread);
     cond_var->waiting_threads = cur_thread->next;
     spinlock_release(cond_var->lock);
