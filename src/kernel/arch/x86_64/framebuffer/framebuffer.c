@@ -8,7 +8,6 @@
 #include <pmm.h>
 #include <psf.h>
 #include <stdio.h>
-#include <video.h>
 #include <vm.h>
 #include <vmm.h>
 #include <vmm_mapping.h>

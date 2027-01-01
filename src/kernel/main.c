@@ -9,7 +9,6 @@
 #include <idt.h>
 #include <main.h>
 #include <multiboot.h>
-#include <kernel/video.h>
 #include <kernel/io.h>
 #include <kernel/qemu.h>
 #include <psf.h>

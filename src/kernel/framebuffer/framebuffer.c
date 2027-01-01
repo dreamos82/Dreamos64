@@ -7,7 +7,6 @@
 #include <stdio.h>
 #include <numbers.h>
 #include <qemu.h>
-#include <video.h>
 #include <dreamcatcher.h>
 #include <logging.h>
 
