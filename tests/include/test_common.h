@@ -28,7 +28,6 @@ void spinlock_acquire(spinlock_t *lock);
 void spinlock_release(spinlock_t *lock);
 void spinlock_free(spinlock_t *lock);
 
-void _printStringAndNumber(char *, unsigned long);
 void _printStr(const char *);
 void _printNewLine();
 void init_log(size_t defaultOutputs, log_level_t trimBelowLevel, bool useVgaVideo);
