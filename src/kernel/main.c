@@ -144,7 +144,7 @@ void _init_basic_system(unsigned long addr){
     pretty_logf(Verbose, "Number of lines: %d", framebuffer_data.number_of_lines);
 
     pretty_logf(Verbose, "Total framebuffer size is: 0x%x", framebuffer_data.memory_size);
-
+    _fb_clear_screen();
     tagacpi = (struct multiboot_tag *) (multiboot_acpi_info + _HIGHER_HALF_KERNEL_MEM_START);
     if(tagacpi->type == MULTIBOOT_TAG_TYPE_ACPI_OLD){
         tagold_acpi = (struct multiboot_tag_old_acpi *)tagacpi;
