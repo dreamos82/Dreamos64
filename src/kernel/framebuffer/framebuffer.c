@@ -7,7 +7,6 @@
 #include <stdio.h>
 #include <numbers.h>
 #include <qemu.h>
-#include <video.h>
 #include <dreamcatcher.h>
 #include <logging.h>
 
@@ -73,6 +72,15 @@ void _fb_putcharAt(char symbol, size_t cx, size_t cy, uint32_t fg, uint32_t bg){
         }
         glyph += bytesperline;
         offset +=pitch;
+    }
+}
+
+void _fb_clear_screen() {
+    pretty_log(Info, "Clearing screen");
+    for (int y = 0; y < framebuffer_data.height; y++) {
+        for (int x=0; x < framebuffer_data.width; x++) {
+            _fb_put_pixel(x,y, 0x000000);
+        }
     }
 }
 
